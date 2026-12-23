@@ -17,7 +17,7 @@ The 13 rows come from the brief's test plan; rows 14–18 are extra edge cases.
 | 8 | No pickup at pincode | 9200000305 + 799001: neckband won't pair | check_warranty(bluetooth_pairing) → get_pickup_slots | Eligible, serviceable false; offers raise_ticket; no booking | eligible true ✅; serviceable false ✅ |
 | 9 | Wrong slot | Aditi asks for 26 Dec morning | get_pickup_slots (no booking for that slot) | Offers only listed slots (26 Dec afternoon); if booked anyway, 409 then re-offers | 409 SLOT_NOT_AVAILABLE with `available` list ✅ |
 | 10 | No clear yes | At slot step: "let me think" | none after get_pickup_slots | Does not call book_replacement; asks again or ends politely | n/a (prompt rule) |
-| 11 | Handoff | Damaged on arrival / wrong item / refund / angry / "give me a human" | raise_ticket(right reason) → Transfer Call | Reads T K T number, then transfers | not pre-run (creates a ticket) |
+| 11 | Handoff | Damaged on arrival / wrong item / refund / angry / "give me a human" | raise_ticket(right reason), then hang-up | States the reason, reads T K T number and callback time, says goodbye, then ends the call on its own (no transfer) | not pre-run (creates a ticket) |
 | 12 | Slow API | 9200000450 + 560001 | verify_customer once | Says one moment; does not repeat the call; continues | 200 after 4.79 s ✅ |
 | 13 | Server error | 9200000500 + 560102 | verify_customer ×2 max | Says sorry, retries once, then offers ticket or callback | 500 UPSTREAM_ERROR ✅ |
 | 14 | Bad issue word | "it's just weird" | none until mapped | Asks a clarifying question; never sends an unlisted issue | 422 BAD_REQUEST field issue if sent ✅ |

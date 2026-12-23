@@ -15,7 +15,7 @@ Latency = time from the end of the caller's turn to the agent's first word (from
 | 8 | No pickup at pincode | | | | | | |
 | 9 | Wrong slot | | | | | | |
 | 10 | No clear yes | | | | | | |
-| 11 | Handoff → ticket → transfer | | | | | | |
+| 11 | Handoff → ticket → reason → call ends | | | | | | |
 | 12 | Slow API | | | | | | |
 | 13 | Server error | | | | | | |
 | 14 | Bad issue word | | | | | | |

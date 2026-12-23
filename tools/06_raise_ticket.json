@@ -1,6 +1,6 @@
 {
   "name": "raise_ticket",
-  "description": "Use this before any transfer to a human, or when you cannot solve the problem: the caller is angry or asks for a person, the product arrived damaged, the wrong item came, they want a refund, the issue is not covered, or there is no pickup at their pincode. Confirm the summary with the caller first.",
+  "description": "Use this for every handoff, or when you cannot solve the problem: the caller is angry or asks for a person, the product arrived damaged, the wrong item came, they want a refund, the issue is not covered, or there is no pickup at their pincode. Confirm the summary with the caller first. After it returns, state the reason, read the ticket number one character at a time and the callback time, say goodbye and end the call. There is no transfer to a human.",
   "pre_call_message": "I understand. Let me raise this with a specialist right away.",
   "parameters": {"type": "object", "properties": {
     "phone": {"type": "string", "description": "Caller's 10-digit mobile number."},
