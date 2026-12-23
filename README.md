@@ -10,6 +10,8 @@ Mock API and mock data for a case study. Not affiliated with or endorsed by boAt
 |---|---|
 | [prompt.md](prompt.md) | System prompt and welcome message to paste into Bolna |
 | [tools/](tools/) | The 6 custom tool JSONs (paste into Tools → Write manually) and the hang-up setup |
+| [SUBMISSION.md](SUBMISSION.md) | Every submission field and its value |
+| Pitch deck | https://claude.ai/artifact/QJBW9TDJUKADgSQAmAbC9e |
 | [eval_set.md](eval_set.md) | 18 test cases (13 from the brief and 5 extra), with the mock API checked for each |
 | [test_script.md](test_script.md) | Word-for-word caller script for each test call |
 | [test_log.md](test_log.md) | Results of the live Bolna test calls |
