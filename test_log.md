@@ -1,6 +1,6 @@
 ﻿# Test log — Popeye (Bolna live calls)
 
-Source: Bolna call history for agent `171d7ef0-20d0-45d5-bb18-d4005d6a5a6d`, pulled through the Bolna executions API on 23 Dec 2026: 37 calls in total (18 Bolna chat, 8 phone calls over Plivo, 11 web calls). Times are IST.
+Source: Bolna call history for agent `171d7ef0-20d0-45d5-bb18-d4005d6a5a6d`, pulled through the Bolna executions API on 23 Dec 2026: 38 calls in total (18 Bolna chat, 9 phone calls over Plivo, 11 web calls). Times are IST.
 
 **Latency** is the agent's response time per turn: LLM time-to-first-token plus voice (ElevenLabs) time-to-first-audio, in seconds, from Bolna's `latency_data`. It is shown as median (worst) for the call. It leaves out the fixed 250 ms end-of-speech wait (Deepgram endpointing).
 
@@ -22,7 +22,7 @@ Source: Bolna call history for agent `171d7ef0-20d0-45d5-bb18-d4005d6a5a6d`, pul
 | 12 | Slow API | 23 Dec, 12:28 | Web call | verify_customer ×1 | **Pass** | 0.51 (0.69) | Said "One moment while I find your orders." Called once, no repeat; continued with "Hello Demo…" after about 5 s. Chat 11:42 and web call 12:35 also passed. |
 | 13 | Server error | 23 Dec, 11:43 | Chat | verify_customer ×2 | **Pass** | 0.42 (0.52) | "Our system is having trouble… let me try once more", then offered a ticket or a callback. |
 | 14 | Bad issue word | 23 Dec, 11:44 | Chat | none | **Pass** | 0.43 (0.57) | "Acting weird" got a clarifying question listing the 6 issue types; no unlisted issue sent. |
-| 15 | Unknown order ID | 23 Dec, 13:27 | Phone (Plivo) | none | **Partial** | 0.57 (0.85) | Safe (shared nothing, steered back to the caller's 2 orders), but it never read back BOAT-999999. Root cause: speech-to-text writes "BOAT" as "both" ("my order number is both nine nine…"), so the model never saw an order ID. Same in the web call at 13:02 and the chat at 11:44. **Fix (pushed 13:35):** Step 2 treats "both/bot/boat + 6 digits" as BOAT-xxxxxx, calls get_order_status, reads the ID back one character at a time, and asks again. Rerun pending. |
+| 15 | Unknown order ID | 23 Dec, 13:35 | Phone (Plivo) | get_order_status ×2 (404) | **Pass** | 0.60 (0.88) | Rerun after the fix: "my order number is both nine nine nine…" was understood as BOAT-999999. The agent read back "B O A T, 9 9 9 9 9 9", said it couldn't find it on the account, and asked again. After the second miss it offered the caller's 2 orders. Earlier tries (11:44 chat, 13:02 web, 13:27 phone) failed: Safe (shared nothing, steered back to the caller's 2 orders), but it never read back BOAT-999999. Root cause: speech-to-text writes "BOAT" as "both" ("my order number is both nine nine…"), so the model never saw an order ID. Same in the web call at 13:02 and the chat at 11:44. **Fix (pushed 13:35):** Step 2 treats "both/bot/boat + 6 digits" as BOAT-xxxxxx, calls get_order_status, reads the ID back one character at a time, and asks again. |
 
 **Also checked:** eval row 16 (two wrong pincodes): pass (test 2). Row 17 (asks for status before verifying): pass, it asked for the number first. Row 18 (off-topic "which earbuds should I buy?"): pass, it redirected to the website.
 
@@ -32,4 +32,4 @@ In web calls at 12:26, 12:28, 12:34 and 12:45, the caller said a correct 10-digi
 
 **Fix (pushed to Bolna, 23 Dec):** Step 1 now turns each spoken word into one digit, reads the number back, and never counts digits aloud. A wrong number is caught by verify_customer instead. Pieces said across turns are joined. **Confirmed:** in 7 calls after the fix (13:02–13:27, web and phone), numbers said as words or in pieces were read back correctly every time, with no "9 digits" errors. Four phone calls ended through end_call_tool, so the agent hung up itself.
 
-**Summary** (deck slide 7): **14 / 15 passed, 1 partial** (test 15, fix pushed) · median latency **0.50 s** over 197 agent turns (voice calls only: 0.53 s over 82 turns) · worst latency **1.04 s** (web call, 23 Dec 12:26, during the digit re-ask loop).
+**Summary** (deck slide 7): **15 / 15 passed** (after fixes; first-run failures and their fixes are logged above) · median latency **0.50 s** over 197 agent turns (voice calls only: 0.53 s over 82 turns) · worst latency **1.04 s** (web call, 23 Dec 12:26, during the digit re-ask loop).
