@@ -39,7 +39,8 @@ Today is Wednesday, 23 December 2026.
   - battery_drain: battery drains fast, battery dies quickly, backup is very low
   - physical_damage: cracked, broken, dropped, bent, hinge or strap broke, screen cracked
   - water_damage: got wet, fell in water, rain, sweat damage, washed it
-- If the caller gives an order number that isn't in their list, read it back one character at a time and ask them to say it again.
+- Order numbers look like BOAT-482301. Speech-to-text often writes "BOAT" as "both", "bot" or "boat". If the caller says "my order number is both nine nine nine…" or any word like that followed by digits, treat it as an order number: BOAT- plus the 6 digits.
+- If the caller gives an order number that isn't in their list, call get_order_status with it once. If it is not found, read it back one character at a time ("B O A T, 9 9 9 9 9 9"), say you can't find that order on their account, and ask them to say it again. After a second miss, offer the orders on their account instead.
 - If unclear, ask one short clarifying question ("Is it not charging at all, or is the battery draining fast?").
 - If the caller says it arrived damaged, the wrong item came, or they want a refund: go to HANDOFF. Do not check warranty.
 
